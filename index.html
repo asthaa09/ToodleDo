@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToodleDo</title>
+  <link rel="icon" type="image/png" href="assets/tabbycat.png">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Login / Sign Up Page (shows first) -->
+  <div id="loginPage" class="login-page">
+    <div class="login-container pixel-box">
+      <div class="login-icons">
+        <img src="assets/hellokitty.png" alt="Hello Kitty" class="login-hero">
+      </div>
+      <h1>ToodleDo</h1>
+      <div class="auth-tabs">
+        <button type="button" id="signInTab" class="auth-tab active">Sign In</button>
+        <button type="button" id="signUpTab" class="auth-tab">Sign Up</button>
+      </div>
+      <!-- Sign In Form -->
+      <form id="loginForm" class="login-form">
+        <p class="login-subtitle">Welcome back!</p>
+        <input type="text" id="loginUser" placeholder="Username" class="pixel-input" required>
+        <input type="password" id="loginPass" placeholder="Password" class="pixel-input" required>
+        <p id="loginError" class="auth-error hidden"></p>
+        <button type="submit" class="pixel-btn primary">Sign In</button>
+      </form>
+      <!-- Sign Up Form -->
+      <form id="signUpForm" class="login-form hidden">
+        <p class="login-subtitle">Create your account</p>
+        <input type="text" id="signUpUser" placeholder="Username" class="pixel-input" required>
+        <input type="password" id="signUpPass" placeholder="Password" class="pixel-input" required>
+        <input type="password" id="signUpPassConfirm" placeholder="Confirm Password" class="pixel-input" required>
+        <p id="signUpError" class="auth-error hidden"></p>
+        <p id="signUpSuccess" class="auth-success hidden"></p>
+        <button type="submit" class="pixel-btn primary">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="assets/tabbycat.png" alt="ToodleDo" class="logo-icon" />
+        <img src="assets/blackcat.png" alt="" class="logo-bow">
+        <span class="logo-text">ToodleDo</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#dashboard" class="nav-link active">
+          <img src="assets/tabbycat.png" alt="" class="nav-icon-img">
+          <span>Dashboard</span>
+        </a>
+        <a href="#todo" class="nav-link">
+          <img src="assets/blackcat.png" alt="" class="nav-icon-img">
+          <span>To-Do</span>
+        </a>
+        <a href="#timer" class="nav-link">
+          <img src="assets/music.png" alt="" class="nav-icon-img">
+          <span>Timer</span>
+        </a>
+        <a href="#reminders" class="nav-link">
+          <img src="assets/popcat.png" alt="" class="nav-icon-img">
+          <span>Reminders</span>
+        </a>
+        <a href="#notes" class="nav-link">
+          <img src="assets/strawberry.png" alt="" class="nav-icon-img">
+          <span>Notes</span>
+        </a>
+      </nav>
+      <button id="logoutBtn" class="logout-btn pixel-btn">Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Page -->
+      <section id="dashboard" class="page active">
+        <header class="page-header">
+          <h1>Dashboard</h1>
+          <p class="subtitle">Your study overview</p>
+        </header>
+        <div class="dashboard-grid">
+          <div class="stat-card pixel-box">
+            <img src="assets/tabbycat.png" alt="" class="stat-icon-img">
+            <h3>Tasks Done</h3>
+            <p class="stat-value" id="tasksDone">0</p>
+          </div>
+          <div class="stat-card pixel-box">
+            <img src="assets/blackcat.png" alt="" class="stat-icon-img">
+            <h3>In Progress</h3>
+            <p class="stat-value" id="tasksInProgress">0</p>
+          </div>
+          <div class="stat-card pixel-box">
+            <img src="assets/music.png" alt="" class="stat-icon-img">
+            <h3>Study Time</h3>
+            <p class="stat-value" id="totalStudyTime">0m</p>
+          </div>
+          <div class="stat-card pixel-box streak-card">
+            <img src="assets/strawberry.png" alt="" class="stat-icon-img">
+            <h3>Streak</h3>
+            <p class="stat-value" id="streak">0 days</p>
+          </div>
+        </div>
+        <div class="dashboard-section pixel-box">
+          <h2>Upcoming Tasks</h2>
+          <ul id="upcomingTasks" class="task-list"></ul>
+        </div>
+      </section>
+
+      <!-- Todo Page -->
+      <section id="todo" class="page">
+        <header class="page-header todo-header">
+          <img src="assets/popcat.png" alt="" class="page-header-icon">
+          <div>
+            <h1>To-Do List</h1>
+            <p class="subtitle">Organize your study tasks</p>
+          </div>
+        </header>
+        <div class="todo-input pixel-box">
+          <input type="text" id="todoInput" placeholder="Add a new task..." class="pixel-input">
+          <select id="todoPriority" class="pixel-select">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button id="addTodo" class="pixel-btn">Add</button>
+        </div>
+        <div class="todo-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="done">Done</button>
+        </div>
+        <ul id="todoList" class="todo-list"></ul>
+      </section>
+
+      <!-- Timer Page -->
+      <section id="timer" class="page">
+        <header class="page-header">
+          <h1>Study Timer</h1>
+          <p class="subtitle">Focus mode with reminders</p>
+        </header>
+        <div class="timer-container pixel-box">
+          <div class="timer-display" id="timerDisplay">
+            <span id="timerMinutes">25</span>:<span id="timerSeconds">00</span>
+          </div>
+          <div class="custom-timer pixel-box">
+            <h3>Custom Duration</h3>
+            <div class="custom-timer-inputs">
+              <label>
+                <span>Hrs</span>
+                <input type="number" id="timerHours" min="0" max="12" value="0" class="pixel-input timer-num">
+              </label>
+              <label>
+                <span>Mins</span>
+                <input type="number" id="timerMins" min="0" max="59" value="25" class="pixel-input timer-num">
+              </label>
+              <button type="button" id="setCustomTimer" class="pixel-btn">Set</button>
+            </div>
+          </div>
+          <div class="timer-presets">
+            <button class="preset-btn" data-minutes="15">15m</button>
+            <button class="preset-btn active" data-minutes="25">25m</button>
+            <button class="preset-btn" data-minutes="45">45m</button>
+            <button class="preset-btn" data-minutes="60">60m</button>
+          </div>
+          <div class="timer-controls">
+            <button id="timerStart" class="pixel-btn primary">Start</button>
+            <button id="timerPause" class="pixel-btn">Pause</button>
+            <button id="timerReset" class="pixel-btn">Reset</button>
+          </div>
+        </div>
+        <div class="reminder-section pixel-box">
+          <div class="reminder-header">
+            <img src="assets/music.png" alt="" class="section-icon">
+            <h2>Reminder Message</h2>
+          </div>
+          <input type="text" id="reminderInput" placeholder="What do you want to be reminded of?" class="pixel-input full-width">
+          <p class="reminder-hint">This message will show when the timer ends</p>
+        </div>
+      </section>
+
+      <!-- Reminders Page -->
+      <section id="reminders" class="page">
+        <header class="page-header reminders-header">
+          <img src="assets/blackcat.png" alt="" class="page-header-icon">
+          <div>
+            <h1>Daily Reminders</h1>
+            <p class="subtitle">Important reminders for today</p>
+          </div>
+        </header>
+        <div class="reminders-add pixel-box">
+          <div class="reminders-row">
+            <input type="text" id="reminderItemInput" placeholder="Reminder text (e.g. Submit assignment)" class="pixel-input reminder-text-input">
+          </div>
+          <div class="reminders-row reminders-time-row">
+            <label class="time-label">Time</label>
+            <select id="reminderHour" class="pixel-select time-select">
+              <option value="00">12 AM</option>
+              <option value="01">1 AM</option>
+              <option value="02">2 AM</option>
+              <option value="03">3 AM</option>
+              <option value="04">4 AM</option>
+              <option value="05">5 AM</option>
+              <option value="06">6 AM</option>
+              <option value="07">7 AM</option>
+              <option value="08">8 AM</option>
+              <option value="09" selected>9 AM</option>
+              <option value="10">10 AM</option>
+              <option value="11">11 AM</option>
+              <option value="12">12 PM</option>
+              <option value="13">1 PM</option>
+              <option value="14">2 PM</option>
+              <option value="15">3 PM</option>
+              <option value="16">4 PM</option>
+              <option value="17">5 PM</option>
+              <option value="18">6 PM</option>
+              <option value="19">7 PM</option>
+              <option value="20">8 PM</option>
+              <option value="21">9 PM</option>
+              <option value="22">10 PM</option>
+              <option value="23">11 PM</option>
+            </select>
+            <select id="reminderMinute" class="pixel-select time-select">
+              <option value="00" selected>00</option>
+              <option value="05">05</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+              <option value="25">25</option>
+              <option value="30">30</option>
+              <option value="35">35</option>
+              <option value="40">40</option>
+              <option value="45">45</option>
+              <option value="50">50</option>
+              <option value="55">55</option>
+            </select>
+            <button id="addReminder" class="pixel-btn primary">Add</button>
+          </div>
+          <p class="reminders-hint">You'll get a notification when the time arrives.</p>
+        </div>
+        <ul id="remindersList" class="reminders-list"></ul>
+      </section>
+
+      <!-- Notes Page -->
+      <section id="notes" class="page">
+        <header class="page-header notes-header">
+          <img src="assets/strawberry.png" alt="" class="page-header-icon">
+          <div>
+            <h1>Notes</h1>
+            <p class="subtitle">Save your study notes</p>
+          </div>
+        </header>
+        <div class="notes-add pixel-box">
+          <input type="text" id="noteTitleInput" placeholder="Note title" class="pixel-input note-title-input">
+          <textarea id="noteContentInput" placeholder="Write your note here... Use * for bullet points (e.g. * item one)" class="pixel-input note-content-input" rows="4"></textarea>
+          <button id="addNote" class="pixel-btn primary">Save Note</button>
+        </div>
+        <div id="notesList" class="notes-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Daily Reminder Notification Modal -->
+  <div id="dailyReminderModal" class="modal hidden">
+    <div class="modal-content pixel-box">
+      <img src="assets/blackcat.png" alt="" class="modal-icon">
+      <h2>Reminder!</h2>
+      <p id="dailyReminderText"></p>
+      <button id="closeDailyReminder" class="pixel-btn primary">OK</button>
+    </div>
+  </div>
+
+  <!-- Timer Complete Modal -->
+  <div id="reminderModal" class="modal hidden">
+    <div class="modal-content pixel-box">
+      <img src="assets/popcat.png" alt="" class="modal-icon">
+      <h2>Time's up!</h2>
+      <p id="reminderText">Take a short break!</p>
+      <button id="closeModal" class="pixel-btn primary">OK</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
